@@ -1,0 +1,46 @@
+/* Masover · components nous per a les pantalles de UX/UI-2. PROPOSO: no firmats.
+   Ordre de càrrega: masover-lletres.css, masover-colors.css, masover-sistema.css, masover-pantalles.css.
+   Només fa servir variables dels fitxers firmats. No hi ha cap color nou. */
+
+/* Tornar a l'inici (pantalla de firma) */
+.mv-tornar { display: inline-flex; align-items: center; gap: var(--mv-e-1); min-height: var(--mv-toc); margin: calc(-1 * var(--mv-e-3)) 0 calc(-1 * var(--mv-e-3)) calc(-1 * var(--mv-e-2)); padding: 0 var(--mv-e-2); font: var(--mv-t-boto); color: var(--mv-text); text-decoration: none; border-radius: var(--mv-r-petit); justify-self: start; }
+
+/* Textos de bloc */
+.mv-passat, .mv-text { margin: 0; }
+.mv-nota { margin: 0; font: var(--mv-t-petit); color: var(--mv-text-suau); }
+.mv-buit { margin: 0; color: var(--mv-text-suau); }
+.mv-pagina > .mv-avis { margin-top: calc(-1 * var(--mv-e-3)); }
+
+/* Fila de petició (pantalla principal) */
+.mv-peticions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mv-e-2); }
+.mv-peticio { display: flex; align-items: center; gap: var(--mv-e-3); min-height: var(--mv-toc); padding: var(--mv-e-3) var(--mv-e-4); background: var(--mv-superficie); border: var(--mv-vora) solid var(--mv-linia); border-radius: var(--mv-r-gran); color: var(--mv-text); text-decoration: none; }
+.mv-peticio-cos { flex: 1; display: grid; gap: var(--mv-e-1); }
+.mv-peticio-titol { font-weight: 600; }
+.mv-peticio-meta, .mv-peticio-on { font: var(--mv-t-petit); color: var(--mv-text-suau); }
+.mv-peticio-hora { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/21px var(--mv-lletra); font-variant-numeric: tabular-nums; }
+.mv-peticio-hora .mv-icona { width: 16px; height: 16px; }
+.mv-peticio > .mv-icona { color: var(--mv-text-suau); }
+
+/* Xip d'atenció (estat «No aplicada») */
+.mv-xip--atencio { background: var(--mv-atencio-fons); color: var(--mv-atencio-text); }
+
+/* Desplegable dels límits firmats */
+.mv-limits { border-top: var(--mv-vora) solid var(--mv-linia); }
+.mv-limits summary { min-height: var(--mv-toc); display: flex; align-items: center; justify-content: space-between; gap: var(--mv-e-2); font-weight: 600; cursor: pointer; list-style: none; border-radius: var(--mv-r-petit); }
+.mv-limits summary::-webkit-details-marker { display: none; }
+.mv-limits summary .mv-icona { transition: transform .15s; color: var(--mv-text-suau); }
+.mv-limits[open] summary .mv-icona { transform: rotate(90deg); }
+.mv-limits ul { margin: 0; padding: 0 0 0 var(--mv-e-5); display: grid; gap: var(--mv-e-2); }
+.mv-limits .mv-buit { padding-bottom: var(--mv-e-2); }
+.mv-limit--no { color: var(--mv-atencio-text); }
+.mv-limit-nota { display: flex; align-items: center; gap: 6px; margin-top: var(--mv-e-1); font: 600 13px/16px var(--mv-lletra); }
+.mv-limit-nota .mv-icona { width: 16px; height: 16px; }
+
+/* Peu */
+.mv-peu { margin: 0; padding-top: var(--mv-e-4); border-top: var(--mv-vora) solid var(--mv-linia); font: var(--mv-t-petit); color: var(--mv-text-suau); }
+
+@media (prefers-reduced-motion: reduce) { .mv-limits summary .mv-icona { transition: none; } }
+
+/* UX/UI-7: hora límit passada amb les firmes aturades (ambre) */
+.mv-peticio-hora--passada { align-items: flex-start; color: var(--mv-atencio-text); font: 600 14px/21px var(--mv-lletra); }
+.mv-peticio-hora--passada .mv-icona { margin-top: 2px; }

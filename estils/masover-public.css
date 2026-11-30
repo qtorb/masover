@@ -1,0 +1,29 @@
+/* Masover · web pública (MB2-6). Només el que cal per a la web pública; cap color, lletra, mida ni component nou.
+   Es carrega l'últim. web/pinta_web.py hi afegeix, al final, una regla per a cada amplada de barra de despesa
+   que surt a les pantalles publicades (la política de seguretat no deixa escriure estils dins de les etiquetes). */
+
+/* El que el prototip privat escriu a l'etiqueta: <body style="margin:0">. */
+body.mv { margin: 0; }
+
+/* La franja de prova: l'avís gris d'informació, enganxat a dalt de la pantalla, a tot l'ample. */
+.mv-franja { position: sticky; top: 0; z-index: 3; border-radius: 0; align-items: center; }
+/* El text de la franja s'alinea amb la capçalera: el marge de la pàgina i, a escriptori, el marc de 1.120 px (UX/UI-16). */
+.mv-franja { padding-inline: var(--mv-marge); }
+
+/* El peu de l'inici: un sol bloc de peu, amb el contacte i els dos enllaços (avís legal i privacitat) en una fila. */
+.mv-peu-web { display: grid; gap: var(--mv-e-2); }
+.mv-peu-web p { margin: 0; }
+.mv-peu-enllacos { display: flex; flex-wrap: wrap; column-gap: var(--mv-e-4); }
+
+/* L'inici a escriptori (com UX/UI-16): el text a 60ch com a màxim i el botó de 320 px, no a tot l'ample. */
+@media (min-width: 1024px) {
+  .mv-inici .mv-passos, .mv-inici .mv-llista { max-width: 60ch; }
+  .mv-inici .mv-boto { justify-self: start; min-width: 320px; }
+  .mv-franja { padding-inline: max(var(--mv-marge), calc((100% - var(--mv-amplada-ampla)) / 2 + var(--mv-marge))); }
+}
+
+/* Amplades de les barres de despesa (generades). */
+.mv-barra > .mv-barra-0 { width: 0%; }
+.mv-barra > .mv-barra-6 { width: 6%; }
+.mv-barra > .mv-barra-12 { width: 12%; }
+.mv-barra > .mv-barra-31 { width: 31%; }
