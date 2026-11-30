@@ -1,0 +1,87 @@
+/* Masover · colors (posició 2, firmada el 26-11-2026 a les 22:40).
+   Logo en grafit a tot arreu. El cobalt només surt a: línia d'estat «cal la teva firma»,
+   xip de la targeta de firma i contorn del focus. El vermell, només per a «aturat».
+   Tot el text passa el criteri AAA de les WCAG (7:1 com a mínim), en clar i en fosc.
+   Substitueix el fitxer de la paleta Cobalt de UX/UI-4 (allà la marca era cobalt). */
+:root {
+  --mv-marca: #17191F;
+  --mv-marca-text: #FFFFFF;
+  --mv-fons: #FFFFFF;
+  --mv-superficie: #F7F8FA;
+  --mv-linia: #DFE2E8;
+  --mv-linia-forta: #7A8190;
+  --mv-text: #17191F;
+  --mv-text-suau: #4A505E;
+  --mv-boto: #17191F;
+  --mv-boto-text: #FFFFFF;
+  --mv-boto-off-fons: #EEF0F3;
+  --mv-boto-off-text: #4A505E;
+  --mv-ordre-fons: #EEF0F3;
+  --mv-ordre-text: #3D4350;
+  --mv-firma-fons: #2B3FE0;
+  --mv-firma-text: #FFFFFF;
+  --mv-atencio-fons: #FFF4D6;
+  --mv-atencio-text: #704B00;
+  --mv-atencio-fort: #9A6700;
+  --mv-aturat-fons: #AA2222;
+  --mv-aturat-text: #FFFFFF;
+  --mv-aturat-suau-fons: #FDECEC;
+  --mv-aturat-suau-text: #9A211A;
+  --mv-focus: #2B3FE0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="clar"]) {
+    --mv-marca: #ECEEF2;
+    --mv-marca-text: #0E1014;
+    --mv-fons: #0E1014;
+    --mv-superficie: #161920;
+    --mv-linia: #2A2E37;
+    --mv-linia-forta: #6B7280;
+    --mv-text: #ECEEF2;
+    --mv-text-suau: #A9AFBB;
+    --mv-boto: #ECEEF2;
+    --mv-boto-text: #0E1014;
+    --mv-boto-off-fons: #1E222A;
+    --mv-boto-off-text: #A9AFBB;
+    --mv-ordre-fons: #1E222A;
+    --mv-ordre-text: #C9CED8;
+    --mv-firma-fons: #8C9BFF;
+    --mv-firma-text: #0E1014;
+    --mv-atencio-fons: #2B2310;
+    --mv-atencio-text: #F5C451;
+    --mv-atencio-fort: #F5C451;
+    --mv-aturat-fons: #FF8A80;
+    --mv-aturat-text: #0E1014;
+    --mv-aturat-suau-fons: #2E1515;
+    --mv-aturat-suau-text: #FF8A80;
+    --mv-focus: #8C9BFF;
+    color-scheme: dark;
+  }
+}
+:root[data-tema="fosc"] {
+  --mv-marca: #ECEEF2;
+  --mv-marca-text: #0E1014;
+  --mv-fons: #0E1014;
+  --mv-superficie: #161920;
+  --mv-linia: #2A2E37;
+  --mv-linia-forta: #6B7280;
+  --mv-text: #ECEEF2;
+  --mv-text-suau: #A9AFBB;
+  --mv-boto: #ECEEF2;
+  --mv-boto-text: #0E1014;
+  --mv-boto-off-fons: #1E222A;
+  --mv-boto-off-text: #A9AFBB;
+  --mv-ordre-fons: #1E222A;
+  --mv-ordre-text: #C9CED8;
+  --mv-firma-fons: #8C9BFF;
+  --mv-firma-text: #0E1014;
+  --mv-atencio-fons: #2B2310;
+  --mv-atencio-text: #F5C451;
+  --mv-atencio-fort: #F5C451;
+  --mv-aturat-fons: #FF8A80;
+  --mv-aturat-text: #0E1014;
+  --mv-aturat-suau-fons: #2E1515;
+  --mv-aturat-suau-text: #FF8A80;
+  --mv-focus: #8C9BFF;
+  color-scheme: dark;
+}

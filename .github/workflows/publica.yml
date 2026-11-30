@@ -1,0 +1,127 @@
+name: Publica masover.tech
+
+# Publica la web pública a GitHub Pages per artefacte, sense fer commit de la sortida (MB2-7, D11).
+# L'arbre del repositori porta marques en lloc de les dades de l'avís legal. En publicar, aquest workflow:
+# - comprova que l'arbre és exactament permesos.txt;
+# - recalcula l'empremta de l'arbre amb marques i la compara amb l'última línia «web» de versions.txt,
+#   i comprova que versions.txt només creix;
+# - canvia les quatre marques pels quatre secrets, i falla si en falta cap;
+# - comprova que no queda cap marca i que el text amb forma de NIF només surt a la privacitat i a l'avís legal.
+# Cap altre secret. Accions fixades per SHA de commit.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.desplega.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Comprova l'arbre i hi posa les dades
+        env:
+          MASOVER_NOM: ${{ secrets.MASOVER_NOM }}
+          MASOVER_NIF: ${{ secrets.MASOVER_NIF }}
+          MASOVER_ADRECA: ${{ secrets.MASOVER_ADRECA }}
+          MASOVER_CORREU: ${{ secrets.MASOVER_CORREU }}
+          ABANS: ${{ github.event.before }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, html, os, re, shutil, subprocess, sys
+
+          CONTROL = {".github/workflows/publica.yml", "permesos.txt", "versions.txt"}
+          LEGALS = {"privacy/index.html", "legal/index.html", "ca/privacitat/index.html", "ca/avis-legal/index.html",
+                    "es/privacidad/index.html", "es/aviso-legal/index.html"}
+          SECRETS = ("MASOVER_NOM", "MASOVER_NIF", "MASOVER_ADRECA", "MASOVER_CORREU")
+          NIF = re.compile(r"\b[0-9]{8}[A-Z]\b|\b[XYZ][0-9]{7}[A-Z]\b")
+          LINIA = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z (web|servei) \S+ sha256:[0-9a-f]{64} masover-lab@[0-9a-f]{7,40}$")
+
+          def falla(motiu):
+              # Mai no s'escriu cap valor dels secrets: només el motiu.
+              print("No es publica: " + motiu + ".")
+              sys.exit(1)
+
+          valors = {k: os.environ.get(k, "").strip() for k in SECRETS}
+          falten = [k for k in SECRETS if not valors[k]]
+          if falten:
+              falla("falta el secret " + ", ".join(falten))
+
+          arbre = sorted(subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout.decode("utf-8").split("\0")[:-1])
+          with open("permesos.txt", encoding="utf-8") as f:
+              permesos = [l for l in f.read().split("\n") if l]
+          if any(c in l for l in permesos for c in "*?["):
+              falla("permesos.txt porta comodins")
+          if permesos != sorted(set(permesos)):
+              falla("permesos.txt no està ordenada o té línies repetides")
+          if arbre != permesos:
+              falla(f"l'arbre no és exactament permesos.txt ({len(set(arbre) - set(permesos))} de més, {len(set(permesos) - set(arbre))} de menys)")
+          web = [r for r in arbre if r not in CONTROL]
+
+          continguts = {}
+          for r in web:
+              with open(r, "rb") as f:
+                  continguts[r] = f.read()
+          manifest = "".join(f"{hashlib.sha256(continguts[r]).hexdigest()}  {r}\n" for r in sorted(continguts))
+          empremta = hashlib.sha256(manifest.encode("utf-8")).hexdigest()
+
+          with open("versions.txt", encoding="utf-8") as f:
+              linies = [l for l in f.read().split("\n") if l]
+          if not all(LINIA.match(l) for l in linies):
+              falla("versions.txt té una línia amb un format que no és el de CTO-1 A5")
+          webs = [l for l in linies if l.split(" ")[1] == "web"]
+          if not webs or webs[-1].split(" ")[3] != "sha256:" + empremta:
+              falla("l'empremta de l'arbre no és la de l'última línia web de versions.txt")
+          abans = os.environ.get("ABANS", "")
+          if abans and not re.fullmatch(r"[0-9a-f]{40}", abans):
+              falla("el commit d'abans no té forma de SHA")
+          if abans and set(abans) != {"0"}:
+              r = subprocess.run(["git", "show", abans + ":versions.txt"], capture_output=True)
+              if r.returncode == 0:
+                  anteriors = [l for l in r.stdout.decode("utf-8").split("\n") if l]
+                  if linies[:len(anteriors)] != anteriors:
+                      falla("versions.txt ha canviat o esborrat una línia anterior")
+
+          if os.path.exists("_site"):
+              falla("ja hi ha una carpeta _site")
+          for r in web:
+              b = continguts[r]
+              if r.endswith((".html", ".css", ".txt", ".svg")):
+                  t = b.decode("utf-8")
+                  for k in SECRETS:
+                      t = t.replace("{{" + k + "}}", html.escape(valors[k]))
+                  if "{{MASOVER_" in t:
+                      falla("queda una marca a " + r)
+                  if r not in LEGALS and NIF.search(t):
+                      falla("hi ha un text amb forma de NIF fora de la privacitat i l'avís legal, a " + r)
+                  b = t.encode("utf-8")
+              elif b"{{MASOVER_" in b:
+                  falla("queda una marca a " + r)
+              desti = os.path.join("_site", *r.split("/"))
+              os.makedirs(os.path.dirname(desti), exist_ok=True)
+              with open(desti, "wb") as f:
+                  f.write(b)
+          print(f"Llest per publicar: {len(web)} fitxers, empremta sha256:{empremta}.")
+          PY
+
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: _site
+
+      - id: desplega
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

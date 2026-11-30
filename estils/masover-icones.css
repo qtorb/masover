@@ -1,0 +1,12 @@
+/* Masover · icones al costat del text (UX/UI-14). PROPOSO: no firmat.
+   Es carrega després de masover-explorador.css. Cap color nou: la icona agafa el color del text que acompanya (currentColor).
+   Mides firmades a UX/UI-6: 20 px a la interfície, 16 px als xips. Aquí, 16 px al costat de títols de bloc i d'etiquetes petites,
+   i 20 px a les files que es toquen. */
+.mv-amb-icona { display: flex; align-items: center; gap: 6px; }
+.mv-icona--petita { width: 16px; height: 16px; }
+/* UX/UI-17: la icona de davant de la fila (la de l'extracte) va en grafit. Ha de pesar més que la regla de la fletxa,
+   `.mv-peticio > .mv-icona` (masover-pantalles.css), que la deixa en gris suau. La fletxa no canvia. */
+.mv-peticio > .mv-icona.mv-peticio-icona, .mv-peticio-icona { color: var(--mv-text); }
+/* A les caselles de xifres, la icona va en línia amb el text perquè l'etiqueta pugui partir-se per paraules. */
+.mv-xifres dt.mv-amb-icona { display: block; overflow-wrap: normal; }
+.mv-xifres dt.mv-amb-icona .mv-icona--petita { display: inline-block; vertical-align: -3px; margin-right: 6px; }
