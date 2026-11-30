@@ -5,7 +5,7 @@ name: Publica masover.tech
 # - comprova que l'arbre és exactament permesos.txt;
 # - recalcula l'empremta de l'arbre amb marques i la compara amb l'última línia «web» de versions.txt,
 #   i comprova que versions.txt només creix;
-# - canvia les quatre marques pels quatre secrets, i falla si en falta cap;
+# - canvia les tres marques pels tres secrets, i falla si en falta cap (el correu és sempre hola@masover.tech, MB2-9);
 # - comprova que no queda cap marca i que el text amb forma de NIF només surt a la privacitat i a l'avís legal.
 # Cap altre secret. Accions fixades per SHA de commit.
 
@@ -39,7 +39,6 @@ jobs:
           MASOVER_NOM: ${{ secrets.MASOVER_NOM }}
           MASOVER_NIF: ${{ secrets.MASOVER_NIF }}
           MASOVER_ADRECA: ${{ secrets.MASOVER_ADRECA }}
-          MASOVER_CORREU: ${{ secrets.MASOVER_CORREU }}
           ABANS: ${{ github.event.before }}
         run: |
           python3 -I - <<'PY'
@@ -48,7 +47,7 @@ jobs:
           CONTROL = {".github/workflows/publica.yml", "permesos.txt", "versions.txt"}
           LEGALS = {"privacy/index.html", "legal/index.html", "ca/privacitat/index.html", "ca/avis-legal/index.html",
                     "es/privacidad/index.html", "es/aviso-legal/index.html"}
-          SECRETS = ("MASOVER_NOM", "MASOVER_NIF", "MASOVER_ADRECA", "MASOVER_CORREU")
+          SECRETS = ("MASOVER_NOM", "MASOVER_NIF", "MASOVER_ADRECA")
           NIF = re.compile(r"\b[0-9]{8}[A-Z]\b|\b[XYZ][0-9]{7}[A-Z]\b")
           LINIA = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z (web|servei) \S+ sha256:[0-9a-f]{64} masover-lab@[0-9a-f]{7,40}$")
 

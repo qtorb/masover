@@ -1,7 +1,0 @@
-/* Masover · prototip del camí de l'explorador (MB2-1).
-   Sense JavaScript, el que es toca és un enllaç. Aquestes regles només fan que un enllaç
-   es vegi igual que el botó de la maqueta. Cap color, mida ni component nou: només
-   les classes i les variables que ja hi ha a masover-sistema.css i masover-explorador.css. */
-a.mv-boto { text-decoration: none; }
-a.mv-idioma-opcio { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
-.mv-idioma-opcio[aria-current="true"] { background: var(--mv-boto); color: var(--mv-boto-text); }
