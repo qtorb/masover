@@ -1,0 +1,27 @@
+# Masover
+
+> Lead AI agents the way you lead your team: by deciding what matters. The agents do the work. What needs your signature reaches your phone, and everything is written down.
+
+Masover works with your agents in Paperclip. It works with the agents you already have, on the budget they already have. Masover itself runs on fixed rules, without AI models. Masover is in testing.
+
+- You sign only this request. What the agent does afterwards is not covered by this signature.
+- Masover cannot sign for you.
+- If an agent changes its own budget, Masover sees it and warns you. It cannot prevent it.
+- Everything is written down: who asked, who signed and what it cost.
+
+## Pages
+
+- [Home](https://masover.tech/): what Masover does, with an example week.
+- [I'm starting from zero](https://masover.tech/start-from-zero/): Three ideas and a drawing, so you know where everything sits.
+- [What can it do for me?](https://masover.tech/what-can-it-do-for-me/): Four profiles and an example job for each one. Each job is done by an agent you already have; you assign it and sign what matters.
+- [I already use agents](https://masover.tech/already-using-agents/): Your agents already work. Masover adds the place where you decide.
+- [Try it now](https://masover.tech/try/): Sign a made-up request on your phone.
+
+## Other languages
+
+- [Català](https://masover.tech/ca/)
+- [Español](https://masover.tech/es/)
+
+## Contact
+
+hola@masover.tech

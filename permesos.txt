@@ -1,4 +1,6 @@
 .github/workflows/publica.yml
+404.html
+46db819e4a930a8aeeaed3ca3aa6d118.txt
 already-using-agents/index.html
 ca/avis-legal/index.html
 ca/comenco-de-zero/index.html
@@ -24,10 +26,11 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.0f363f8a.css
+estils/masover.2ebf7e25.css
 icones/masover-icona.svg
 index.html
 legal/index.html
+llms.txt
 og/agents-ca.png
 og/agents-en.png
 og/agents-es.png
@@ -45,6 +48,8 @@ og/zero-en.png
 og/zero-es.png
 permesos.txt
 privacy/index.html
+robots.txt
+sitemap.xml
 start-from-zero/index.html
 try/done/index.html
 try/fingerprint/index.html
