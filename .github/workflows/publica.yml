@@ -124,3 +124,31 @@ jobs:
 
       - id: desplega
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+      # MB2-10, part G (firmat per Albert el 30-11, 22:04): avisa Bing (IndexNow) de les adreces de sitemap.xml.
+      # Només curl, després del desplegament. La clau és pública per disseny (és a /<clau>.txt). Cap secret.
+      # Si l'avís falla, ho escriu al registre i la publicació no falla: la web ja és publicada.
+      - name: Avisa IndexNow
+        continue-on-error: true
+        run: |
+          python3 -I - > "$RUNNER_TEMP/indexnow.json" <<'PY'
+          import json, os, re
+          import xml.etree.ElementTree as ET
+
+          claus = sorted(f[:-4] for f in os.listdir(".") if re.fullmatch(r"[0-9a-f]{32}\.txt", f))
+          if len(claus) != 1:
+              raise SystemExit("IndexNow: hi ha d'haver exactament una clau")
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [u.text for u in ET.parse("sitemap.xml").getroot().findall("s:url/s:loc", ns)]
+          print(json.dumps({"host": "masover.tech", "key": claus[0],
+                            "keyLocation": "https://masover.tech/" + claus[0] + ".txt", "urlList": urls}))
+          PY
+          codi=$(curl -sS -o "$RUNNER_TEMP/indexnow-resposta.txt" -w '%{http_code}' --max-time 60 \
+            -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @"$RUNNER_TEMP/indexnow.json")
+          echo "IndexNow: HTTP $codi"
+          case "$codi" in
+            200|202) ;;
+            *) cat "$RUNNER_TEMP/indexnow-resposta.txt"; exit 1 ;;
+          esac
