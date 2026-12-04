@@ -7,6 +7,9 @@ ca/comenco-de-zero/index.html
 ca/index.html
 ca/ja-faig-servir-agents/index.html
 ca/privacitat/index.html
+ca/prova/2/index.html
+ca/prova/3/index.html
+ca/prova/4/index.html
 ca/prova/empremta/index.html
 ca/prova/fet/index.html
 ca/prova/index.html
@@ -15,6 +18,9 @@ es/aviso-legal/index.html
 es/empiezo-de-cero/index.html
 es/index.html
 es/privacidad/index.html
+es/prueba/2/index.html
+es/prueba/3/index.html
+es/prueba/4/index.html
 es/prueba/hecho/index.html
 es/prueba/huella/index.html
 es/prueba/index.html
@@ -26,7 +32,8 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.2ebf7e25.css
+estils/masover.3cfa5445.css
+estils/masover.ea3d3594.css
 icones/masover-icona.svg
 index.html
 legal/index.html
@@ -51,6 +58,9 @@ privacy/index.html
 robots.txt
 sitemap.xml
 start-from-zero/index.html
+try/2/index.html
+try/3/index.html
+try/4/index.html
 try/done/index.html
 try/fingerprint/index.html
 try/index.html
