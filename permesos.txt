@@ -32,7 +32,7 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.3cfa5445.css
+estils/masover.2988d31f.css
 estils/masover.ea3d3594.css
 icones/masover-icona.svg
 index.html
