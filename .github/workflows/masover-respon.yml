@@ -1,0 +1,35 @@
+name: Masover respon
+
+# MB1-61 (2.4): si cau el servidor sencer, ell mateix no pot avisar. Cada 10 minuts, des de fora, una sola crida a
+# l'adreça pública de l'app. Passa amb 200, 302 o 401 (la porta pot demanar entrar); falla amb qualsevol altra cosa
+# o sense resposta, i llavors GitHub envia el correu de «workflow failed» a qui va desar la línia del schedule.
+# Cap secret, cap clau, cap adreça de correu. Al registre, només el codi de resposta. No llegeix res de masover-lab.
+# GitHub desactiva els schedule d'un repositori públic després de 60 dies sense canvis (desplegament/README.md de
+# masover-lab).
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      adreca:
+        description: "Adreça a provar (per fer-lo fallar a mà en la prova)"
+        required: true
+        default: "https://app.masover.tech/"
+
+permissions:
+  contents: read
+
+jobs:
+  respon:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: app.masover.tech respon
+        env:
+          ADRECA: ${{ inputs.adreca || 'https://app.masover.tech/' }}
+        run: |
+          case "$ADRECA" in https://*) ;; *) echo "adreça no vàlida"; exit 1 ;; esac
+          codi=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$ADRECA" || true)
+          echo "codi: ${codi:-cap}"
+          case "$codi" in 200|302|401) ;; *) exit 1 ;; esac

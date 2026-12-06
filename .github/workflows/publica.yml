@@ -44,7 +44,7 @@ jobs:
           python3 -I - <<'PY'
           import hashlib, html, os, re, shutil, subprocess, sys
 
-          CONTROL = {".github/workflows/publica.yml", "permesos.txt", "versions.txt"}
+          CONTROL = {".github/workflows/publica.yml", ".github/workflows/masover-respon.yml", "permesos.txt", "versions.txt"}
           LEGALS = {"privacy/index.html", "legal/index.html", "ca/privacitat/index.html", "ca/avis-legal/index.html",
                     "es/privacidad/index.html", "es/aviso-legal/index.html"}
           SECRETS = ("MASOVER_NOM", "MASOVER_NIF", "MASOVER_ADRECA")
