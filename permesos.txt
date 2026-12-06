@@ -33,6 +33,7 @@ ca/nou/prova/recull-setmanal/rebutjat/index.html
 ca/nou/prova/recull-setmanal/sense-regla/fet/index.html
 ca/nou/prova/recull-setmanal/sense-regla/final/index.html
 ca/nou/prova/recull-setmanal/sense-regla/index.html
+ca/per-que-masover/index.html
 ca/privacitat/index.html
 ca/prova/2/index.html
 ca/prova/3/index.html
@@ -71,6 +72,7 @@ es/nuevo/prueba/resumen-semanal/rechazado/index.html
 es/nuevo/prueba/resumen-semanal/sin-regla/final/index.html
 es/nuevo/prueba/resumen-semanal/sin-regla/hecho/index.html
 es/nuevo/prueba/resumen-semanal/sin-regla/index.html
+es/por-que-masover/index.html
 es/privacidad/index.html
 es/prueba/2/index.html
 es/prueba/3/index.html
@@ -86,9 +88,21 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.2988d31f.css
-estils/masover.9a5d5157.css
-estils/masover.ea3d3594.css
+estils/masover.282dca71.css
+estils/masover.90da824c.css
+estils/masover.d957e82c.css
+foto/producte-ca-ord-clar.webp
+foto/producte-ca-ord-fosc.webp
+foto/producte-ca-tel-clar.webp
+foto/producte-ca-tel-fosc.webp
+foto/producte-en-ord-clar.webp
+foto/producte-en-ord-fosc.webp
+foto/producte-en-tel-clar.webp
+foto/producte-en-tel-fosc.webp
+foto/producte-es-ord-clar.webp
+foto/producte-es-ord-fosc.webp
+foto/producte-es-tel-clar.webp
+foto/producte-es-tel-fosc.webp
 icones/masover-icona.svg
 index.html
 legal/index.html
@@ -148,3 +162,4 @@ try/fingerprint/index.html
 try/index.html
 versions.txt
 what-can-it-do-for-me/index.html
+why-masover/index.html
