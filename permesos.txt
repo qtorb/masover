@@ -89,9 +89,9 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.282dca71.css
-estils/masover.90da824c.css
-estils/masover.d957e82c.css
+estils/masover.48dfca4f.css
+estils/masover.70911ab5.css
+estils/masover.86e1dd8d.css
 foto/producte-ca-ord-clar.webp
 foto/producte-ca-ord-fosc.webp
 foto/producte-ca-tel-clar.webp
@@ -155,6 +155,7 @@ privacy/index.html
 robots.txt
 sitemap.xml
 start-from-zero/index.html
+tema.js
 try/2/index.html
 try/3/index.html
 try/4/index.html
