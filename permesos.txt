@@ -4,6 +4,7 @@
 46db819e4a930a8aeeaed3ca3aa6d118.txt
 already-using-agents/index.html
 ca/avis-legal/index.html
+ca/com-funciona-masover/index.html
 ca/comenco-de-zero/index.html
 ca/index.html
 ca/ja-faig-servir-agents/index.html
@@ -44,6 +45,7 @@ ca/prova/fet/index.html
 ca/prova/index.html
 ca/que-em-pot-fer/index.html
 es/aviso-legal/index.html
+es/como-funciona-masover/index.html
 es/empiezo-de-cero/index.html
 es/index.html
 es/nuevo/guardar/index.html
@@ -89,9 +91,10 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.48dfca4f.css
-estils/masover.70911ab5.css
-estils/masover.86e1dd8d.css
+estils/masover.3a8a868e.css
+estils/masover.62fdbc97.css
+estils/masover.65f5d6d1.css
+estils/masover.a197fcf0.css
 foto/producte-ca-ord-clar.webp
 foto/producte-ca-ord-fosc.webp
 foto/producte-ca-tel-clar.webp
@@ -104,6 +107,7 @@ foto/producte-es-ord-clar.webp
 foto/producte-es-ord-fosc.webp
 foto/producte-es-tel-clar.webp
 foto/producte-es-tel-fosc.webp
+how-masover-works/index.html
 icones/masover-icona.svg
 index.html
 legal/index.html
