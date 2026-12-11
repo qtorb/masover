@@ -15,7 +15,7 @@ Masover works with your agents in Paperclip. It works with the agents you alread
 - [I'm starting from zero](https://masover.tech/start-from-zero/): Three ideas and a drawing, so you know where everything sits.
 - [What can it do for me?](https://masover.tech/what-can-it-do-for-me/): Four profiles and an example job for each one. Each job is done by an agent you already have; you assign it and sign what matters.
 - [I already use agents](https://masover.tech/already-using-agents/): Your agents already work. Masover adds the place where you decide.
-- [How it works](https://masover.tech/how-masover-works/): You assign the work, AI agents do it, and Masover passes you what needs your signature. Three ways to use it, and which AI you can use.
+- [How it works](https://masover.tech/how-masover-works/): You assign the work, AI agents do it, and Masover passes you what needs your signature. Two ways to use it, and which AI you can use.
 - [Get started](https://masover.tech/): pick a job, sign in with your email and connect your model.
 
 ## Other languages

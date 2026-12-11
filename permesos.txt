@@ -91,9 +91,9 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.3a8a868e.css
 estils/masover.62fdbc97.css
 estils/masover.a197fcf0.css
+estils/masover.b531c2c5.css
 estils/masover.d005528c.css
 foto/producte-ca-ord-clar.webp
 foto/producte-ca-ord-fosc.webp
