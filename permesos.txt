@@ -91,10 +91,10 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.02786f32.css
-estils/masover.b12c3574.css
-estils/masover.c4874429.css
-estils/masover.ef9c4d87.css
+estils/masover.21d2a124.css
+estils/masover.5b8ed46a.css
+estils/masover.a5304255.css
+estils/masover.d0b216be.css
 how-masover-works/index.html
 icones/masover-icona.svg
 index.html
