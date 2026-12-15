@@ -44,6 +44,7 @@ ca/prova/empremta/index.html
 ca/prova/fet/index.html
 ca/prova/index.html
 ca/que-em-pot-fer/index.html
+ca/vista-de-les-pagines/index.html
 es/aviso-legal/index.html
 es/como-funciona-masover/index.html
 es/empiezo-de-cero/index.html
@@ -84,6 +85,7 @@ es/prueba/hecho/index.html
 es/prueba/huella/index.html
 es/prueba/index.html
 es/que-me-puede-hacer/index.html
+es/vista-de-las-paginas/index.html
 es/ya-uso-agentes/index.html
 estils/lletres/OFL-Inter.txt
 estils/lletres/OFL-Sora.txt
@@ -93,8 +95,8 @@ estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
 estils/masover.21d2a124.css
 estils/masover.5b8ed46a.css
-estils/masover.a5304255.css
-estils/masover.d0b216be.css
+estils/masover.60cc3fbb.css
+estils/masover.dcc8af0e.css
 how-masover-works/index.html
 icones/masover-icona.svg
 index.html
@@ -142,6 +144,7 @@ og/prova-es.png
 og/zero-ca.png
 og/zero-en.png
 og/zero-es.png
+page-view/index.html
 permesos.txt
 privacy/index.html
 robots.txt
