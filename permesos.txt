@@ -93,10 +93,10 @@ estils/lletres/inter-latin-ext-wght-normal.woff2
 estils/lletres/inter-latin-wght-normal.woff2
 estils/lletres/sora-latin-600-normal.woff2
 estils/lletres/sora-latin-ext-600-normal.woff2
-estils/masover.241a00d4.css
-estils/masover.43ae25ad.css
-estils/masover.7db941c3.css
-estils/masover.82a174b0.css
+estils/masover.15af8326.css
+estils/masover.5b1d584b.css
+estils/masover.a2f79ac4.css
+estils/masover.bd798853.css
 how-masover-works/index.html
 icones/masover-icona.svg
 icones/u110-brot-clar.png
