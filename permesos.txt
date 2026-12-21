@@ -45,6 +45,7 @@ ca/prova/fet/index.html
 ca/prova/index.html
 ca/que-em-pot-fer/index.html
 ca/vista-de-les-pagines/index.html
+en/index.html
 es/aviso-legal/index.html
 es/como-funciona-masover/index.html
 es/empiezo-de-cero/index.html
